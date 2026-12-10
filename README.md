@@ -150,6 +150,12 @@ docker build -t stronk-ml-models .
 docker run -p 8501:8501 stronk-ml-models
 ```
 
+## pictures
+
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+
 ---
 
 ## Summary of Results (Test Set)
