@@ -1,10 +1,13 @@
+# Ignore virtual environments and cache
 venv/
 .venv/
 __pycache__/
 .ipynb_checkpoints/
 
+# Ignore large raw datasets (keep insurance.csv, ignore Intel images & raw folders)
 images/data/
 text/data/
 *.zip
 
+# Ignore heavy image KNN model (over GitHub 100MB limit - run images/knn.py locally)
 models/image_knn_model.joblib
