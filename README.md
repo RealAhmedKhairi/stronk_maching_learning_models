@@ -173,12 +173,5 @@ docker run -p 8501:8501 stronk-ml-models
 
 ---
 
-## Commit Conventions
-
-When contributing to this repository, follow these commit prefixes:
-
-- **`feat:`** — Adding new code, models, or features (e.g., `feat: add Streamlit GUI for Part D`).
-- **`fix:`** — Fixing a bug or issue (e.g., `fix: use cross-platform path in text loader`).
-- **`perf:`** — Improving execution speed or reducing memory usage.
-- **`style:`** — Formatting or cleaning up code readability without changing logic.
-- **`chore:`** — Maintenance updates to `.gitignore`, `requirements.txt`, Docker configs, or documentation (e.g., `chore: ignore image_knn_model.joblib exceeding 100MB`).
+# EDA and Documentation
+https://docs.google.com/document/d/12Y4jQ5Kr1SrT4_nbVKPm21A-21Okxa9CfzVbD38DGR4/edit?tab=t.3hlhwkrrnyhb#heading=h.qbusad8ip1li
