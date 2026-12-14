@@ -30,6 +30,7 @@ stronk_machine_learning_models/
 │   ├── eda.py                      # Summary statistics & EDA visualizations
 │   ├── processor.py                # Deduplication, 70/15/15 split, imputation, encoding & scaling
 │   ├── linearRegression.py         # Linear Regression training, evaluation & saving
+│   ├── scratchLinearRegression.py  # NumPy from-scratch Linear Regression vs. scikit-learn
 │   └── KNN.py                      # k-NN Regressor tuning (k=1..25), evaluation & saving
 ├── images/
 │   ├── dataset/seg/                # 5 scene folders (buildings, forest, mountain, sea, street)
@@ -106,6 +107,7 @@ jupyter notebook
 # Part A: Numerical Regression
 PYTHONPATH=numerical python numerical/linearRegression.py
 PYTHONPATH=numerical python numerical/KNN.py
+PYTHONPATH=numerical python numerical/scratchLinearRegression.py
 
 # Part B: Image Classification
 PYTHONPATH=images python images/logisticRegression.py
@@ -120,6 +122,7 @@ PYTHONPATH=text python text/train.py
 # Part A: Numerical Regression
 $env:PYTHONPATH="numerical"; python numerical/linearRegression.py
 $env:PYTHONPATH="numerical"; python numerical/KNN.py
+$env:PYTHONPATH="numerical"; python numerical/scratchLinearRegression.py
 
 # Part B: Image Classification
 $env:PYTHONPATH="images"; python images/logisticRegression.py
