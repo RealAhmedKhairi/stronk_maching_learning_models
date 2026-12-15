@@ -24,7 +24,7 @@ X_test_transformed = tfidf.transform(X_test)
 C_values = [0.001, 0.01, 0.1, 1, 10, 100]
 scores = {}
 
-for c in C_values :
+for c in C_values:
     lgr = LogisticRegression(C=c, random_state=42, max_iter=100)
     lgr.fit(X_train_vectorized, y_train)
     score = lgr.score(X_val_transformed, y_val)
@@ -33,7 +33,6 @@ for c in C_values :
 best_C = max(scores, key=scores.get)
 
 best_lgr = LogisticRegression(C=best_C, random_state=42, max_iter=100)
-
 best_lgr.fit(X_train_vectorized, y_train)
 y_pred = best_lgr.predict(X_test_transformed)
 print(accuracy_score(y_test, y_pred))
@@ -41,22 +40,21 @@ print(confusion_matrix(y_test, y_pred))
 print(classification_report(y_test, y_pred))
 
 svm_scores = {}
-
-for c in C_values :
-    svm = LinearSVC(C=c, random_state=42, max_iter=1000)
+for c in C_values:
+    svm = LinearSVC(C=c, random_state=42, dual="auto")
     svm.fit(X_train_vectorized, y_train)
-    score = svm.score(X_val_transformed, y_val)
-    svm_scores[c] = score
+    val_score = svm.score(X_val_transformed, y_val)
+    svm_scores[c] = val_score
 
 best_svm_C = max(svm_scores, key=svm_scores.get)
 
-best_svm = LinearSVC(C=best_svm_C, random_state=42, max_iter=1000)
-
+best_svm = LinearSVC(C=best_svm_C, random_state=42, dual="auto")
 best_svm.fit(X_train_vectorized, y_train)
-y_pred_svm = best_svm.predict(X_test_transformed)
-print(accuracy_score(y_test, y_pred_svm))
-print(confusion_matrix(y_test, y_pred_svm))
-print(classification_report(y_test, y_pred_svm))
+
+svm_y_pred = best_svm.predict(X_test_transformed)
+print("LinearSVC Test Accuracy:", accuracy_score(y_test, svm_y_pred))
+print(confusion_matrix(y_test, svm_y_pred))
+print(classification_report(y_test, svm_y_pred))
 
 models_dir = os.path.join(os.path.dirname(__file__), "..", "models")
 os.makedirs(models_dir, exist_ok=True)
