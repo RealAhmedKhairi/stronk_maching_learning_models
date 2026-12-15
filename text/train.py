@@ -4,6 +4,7 @@ from preprocessing import load_bbc, clean_text
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.svm import LinearSVC
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
 df = load_bbc(os.path.join(os.path.dirname(__file__), "dataset", "bbc"))
@@ -39,7 +40,26 @@ print(accuracy_score(y_test, y_pred))
 print(confusion_matrix(y_test, y_pred))
 print(classification_report(y_test, y_pred))
 
+svm_scores = {}
+
+for c in C_values :
+    svm = LinearSVC(C=c, random_state=42, max_iter=1000)
+    svm.fit(X_train_vectorized, y_train)
+    score = svm.score(X_val_transformed, y_val)
+    svm_scores[c] = score
+
+best_svm_C = max(svm_scores, key=svm_scores.get)
+
+best_svm = LinearSVC(C=best_svm_C, random_state=42, max_iter=1000)
+
+best_svm.fit(X_train_vectorized, y_train)
+y_pred_svm = best_svm.predict(X_test_transformed)
+print(accuracy_score(y_test, y_pred_svm))
+print(confusion_matrix(y_test, y_pred_svm))
+print(classification_report(y_test, y_pred_svm))
+
 models_dir = os.path.join(os.path.dirname(__file__), "..", "models")
 os.makedirs(models_dir, exist_ok=True)
 joblib.dump(tfidf, os.path.join(models_dir, "text_tfidf.joblib"))
 joblib.dump(best_lgr, os.path.join(models_dir, "text_lr_model.joblib"))
+joblib.dump(best_svm, os.path.join(models_dir, "text_svm_model.joblib"))
