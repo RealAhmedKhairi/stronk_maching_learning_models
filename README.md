@@ -11,7 +11,7 @@ Each pipeline performs exploratory data analysis (EDA), data cleaning & preproce
 | Part | Task | Dataset | Target / Classes | Models Implemented |
 | :--- | :--- | :--- | :--- | :--- |
 | **Part A** | Numerical Regression | [Medical Insurance Cost (Kaggle)](https://www.kaggle.com/datasets/mirichoi0218/insurance) | Continuous `charges` (USD) | Linear Regression, k-NN Regressor |
-| **Part B** | Image Classification | [Intel Image Classification (Kaggle)](https://www.kaggle.com/datasets/puneet6060/intel-image-classification) | 5 scenes: `buildings`, `forest`, `mountain`, `sea`, `street` *(excluded `glacier`)* | Logistic Regression, k-NN Classifier |
+| **Part B** | Image Classification | [Intel Image Classification (Kaggle)](https://www.kaggle.com/datasets/puneet6060/intel-image-classification) | 5 scenes: `buildings`, `forest`, `mountain`, `sea`, `street` *(excluded `glacier`)* | Logistic Regression, k-NN Classifier, K-Means Clustering |
 | **Part C** | Text Classification | [BBC News Articles](https://github.com/derekgreene/bbc-datasets) | 5 topics: `business`, `entertainment`, `politics`, `sport`, `tech` | Logistic Regression (TF-IDF) |
 | **Part D** | Interactive GUI | Pre-trained `.joblib` artifacts | Live predictions across all 3 data modalities | Streamlit Web App (`gui/app.py`) |
 
@@ -39,7 +39,8 @@ stronk_machine_learning_models/
 │   ├── eda.py                      # Image EDA script
 │   ├── processor.py                # Balanced sampling (5,000 imgs), 64x64 resize, RGB norm & scaling
 │   ├── logisticRegression.py       # Logistic Regression tuning (C values) & model saving
-│   └── knn.py                      # k-NN Classifier tuning (odd k=1..25) & model saving
+│   ├── knn.py                      # k-NN Classifier tuning (odd k=1..25) & model saving
+│   └── k-means.py                  # K-Means Clustering tuning (k=5, 8, 10, 15), cluster-to-label mapping & evaluation
 ├── text/
 │   ├── dataset/bbc/                # Raw BBC News .txt files organized by topic folder
 │   ├── plots/                      # Class distribution pie chart & word-count histogram
@@ -112,6 +113,7 @@ PYTHONPATH=numerical python numerical/scratchLinearRegression.py
 # Part B: Image Classification
 PYTHONPATH=images python images/logisticRegression.py
 PYTHONPATH=images python images/knn.py
+PYTHONPATH=images python images/k-means.py
 
 # Part C: Text Classification
 PYTHONPATH=text python text/train.py
@@ -127,6 +129,7 @@ $env:PYTHONPATH="numerical"; python numerical/scratchLinearRegression.py
 # Part B: Image Classification
 $env:PYTHONPATH="images"; python images/logisticRegression.py
 $env:PYTHONPATH="images"; python images/knn.py
+$env:PYTHONPATH="images"; python images/k-means.py
 
 # Part C: Text Classification
 $env:PYTHONPATH="text"; python text/train.py
@@ -169,6 +172,7 @@ docker run -p 8501:8501 stronk-ml-models
 | **Part A (Numerical)** | k-NN Regressor | `k = 14` | MAE: `4206.10` \| RMSE: `6192.08` \| R²: `0.7667` |
 | **Part B (Images)** | Logistic Regression | `C = 0.001` | Accuracy: `58.13%` (5 balanced classes, raw `64x64` RGB pixels) |
 | **Part B (Images)** | k-NN Classifier | `k = 5` | Accuracy: `45.33%` (5 balanced classes, raw `64x64` RGB pixels) |
+| **Part B (Images)** | K-Means Clustering | `k = 15` | Mapped Accuracy: `45.73%` \| Silhouette: `0.0394` (5 balanced classes, raw `64x64` RGB pixels) |
 | **Part C (Text)** | Logistic Regression | `C = 1` | Accuracy: `98.75%` (TF-IDF features) |
 
 ---
